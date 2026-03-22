@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srijan Kaushish — Product Marketing Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream:  #f5f0e8;
+  --cream2: #ede7d9;
+  --parch:  #e5dcc8;
+  --burg:   #6b1f2a;
+  --burg2:  #8a2535;
+  --burg3:  #3e0e16;
+  --gold:   #b8955a;
+  --gold2:  #d4ad72;
+  --ink:    #1a1410;
+  --muted:  #7a7060;
+  --rule:   #d4c8b0;
+  --white:  #fdfaf5;
+  --dark:   #0f0c08;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Instrument Sans',sans-serif;overflow-x:hidden;cursor:none}
+body::after{content:'';position:fixed;inset:0;z-index:8000;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");background-size:160px}
+
+/* cursor */
+#cur{width:9px;height:9px;background:var(--burg);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s}
+#ring{width:32px;height:32px;border:1.5px solid var(--burg);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.3;transition:transform .38s cubic-bezier(.23,1,.32,1)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:0 4rem;height:58px;background:rgba(245,240,232,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-logo{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.22em;color:var(--burg);text-transform:uppercase}
+nav ul{list-style:none;display:flex;gap:2.5rem;align-items:center}
+nav a{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--burg)}
+.ncta{background:var(--burg)!important;color:var(--cream)!important;padding:.38rem 1.2rem}
+.ncta:hover{background:var(--burg3)!important}
+.prog{position:fixed;top:58px;left:0;right:0;z-index:499;height:2px}
+.prog-bar{height:100%;width:0;background:linear-gradient(90deg,var(--burg),var(--gold));transition:width .1s}
+
+/* ticker */
+.ticker-wrap{background:var(--burg3);padding:.5rem 0;overflow:hidden;white-space:nowrap;margin-top:58px;border-bottom:1px solid rgba(0,0,0,.2)}
+.ticker-inner{display:inline-block;animation:ticker 38s linear infinite;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;color:rgba(232,215,185,.3)}
+.ticker-inner b{color:rgba(232,215,185,.65);margin:0 2.2rem;font-weight:400}
+.ticker-inner em{color:var(--gold2);font-style:normal}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO — split magazine cover ── */
+.hero{min-height:calc(100vh - 58px - 30px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+
+.hero-l{
+  background:var(--dark);
+  padding:5rem 4rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.hero-l::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,.022) 60px,rgba(255,255,255,.022) 61px);
+  pointer-events:none;
+}
+.h-overline{display:flex;align-items:center;gap:1rem;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;animation:fu .7s .2s both}
+.h-overline-dash{width:32px;height:1px;background:var(--gold)}
+.h1{font-family:'Fraunces',serif;font-size:clamp(4.5rem,7vw,9rem);font-weight:900;line-height:.86;letter-spacing:-.03em;color:var(--cream);position:relative;z-index:1;animation:fu .85s .35s both}
+.h1 .it{font-style:italic;color:var(--gold);display:block}
+.h-sub{font-size:.9rem;line-height:1.88;color:#706050;max-width:420px;animation:fu .8s .55s both}
+.h-locs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem;animation:fu .8s .65s both}
+.loc{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;padding:.22rem .65rem;border:1px solid rgba(255,255,255,.08);color:#555;text-transform:uppercase;transition:all .2s}
+.loc:hover{border-color:var(--gold);color:var(--gold)}
+.h-btns{display:flex;gap:1rem;animation:fu .8s .72s both}
+.btn{display:inline-block;padding:.65rem 2rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.btn-s{background:var(--burg);color:var(--cream)}.btn-s:hover{background:var(--burg2);transform:translateY(-2px)}
+.btn-g{border:1px solid rgba(255,255,255,.14);color:#666}.btn-g:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+.hero-r{
+  background:var(--cream2);
+  padding:5rem 4rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-left:1px solid var(--rule);
+  position:relative;overflow:hidden;
+  animation:fu .9s .4s both;
+}
+.hero-r::before{content:'PMM';position:absolute;bottom:-2rem;right:-1rem;font-family:'Fraunces',serif;font-size:18rem;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(107,31,42,.06);pointer-events:none;line-height:1}
+.hr-lbl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;color:var(--burg);text-transform:uppercase;padding-bottom:.9rem;border-bottom:1px solid var(--rule)}
+.hstat{display:flex;justify-content:space-between;align-items:center;padding:.88rem 0;border-bottom:1px solid var(--rule)}
+.hstat:last-of-type{border-bottom:none}
+.hs-l{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted)}
+.hs-v{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:700;color:var(--ink);line-height:1}
+.hs-v sup{font-size:.65rem;color:var(--burg)}
+.hr-quote{border-left:3px solid var(--gold);padding-left:1.2rem;font-family:'Fraunces',serif;font-size:1.1rem;font-style:italic;font-weight:300;color:var(--muted);line-height:1.6}
+
+/* hero bottom bar */
+.hero-bar{background:var(--burg3);display:flex;border-top:1px solid rgba(255,255,255,.04)}
+.hb-item{flex:1;padding:1.1rem 2rem;border-right:1px solid rgba(255,255,255,.05);font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:#3a2820;text-transform:uppercase;transition:color .2s,background .2s}
+.hb-item:last-child{border-right:none}
+.hb-item:hover{color:var(--gold);background:rgba(184,149,90,.04)}
+.hb-item strong{display:block;font-size:.7rem;color:#6a5038;margin-bottom:.2rem}
+
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ── EDITORIAL BAND ── */
+.e-band{background:var(--burg);padding:3.5rem 4rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3rem}
+.e-rule{width:60px;height:1px;background:rgba(245,240,232,.2)}
+.e-txt{font-family:'Fraunces',serif;font-size:clamp(1.3rem,2.4vw,2.1rem);font-weight:400;font-style:italic;color:var(--cream);text-align:center;line-height:1.35}
+.e-txt em{color:var(--gold2);font-style:normal;font-weight:700}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:7rem 4rem}
+.eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.eyebrow-r{width:28px;height:1px;background:var(--burg)}
+.eyebrow-t{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;color:var(--burg);text-transform:uppercase}
+.sh{font-family:'Fraunces',serif;font-size:clamp(2.8rem,4.5vw,5.5rem);font-weight:700;letter-spacing:-.025em;line-height:.9;margin-bottom:1rem}
+.sh em{font-style:italic;color:var(--burg)}
+.ss{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.06em;color:var(--muted);line-height:1.75;max-width:580px;margin-bottom:4.5rem}
+.pill{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;padding:.26rem .75rem;background:rgba(107,31,42,.07);color:var(--burg);border:1px solid rgba(107,31,42,.18)}
+
+/* ── CASE STUDIES ── */
+#work{background:var(--cream);border-top:3px solid var(--ink)}
+.cs{display:grid;grid-template-columns:5fr 7fr;border:1px solid var(--rule);margin-bottom:3px;overflow:hidden;transition:box-shadow .3s;position:relative}
+.cs:hover{box-shadow:6px 6px 0 var(--burg);z-index:2}
+.cs:nth-child(even){grid-template-columns:7fr 5fr}
+.cs:nth-child(even) .csv{order:2}.cs:nth-child(even) .csb{order:1}
+
+.csv{padding:3rem;display:flex;flex-direction:column;justify-content:space-between;min-height:500px;position:relative;overflow:hidden}
+.csv.c1{background:var(--burg3)}
+.csv.c2{background:var(--dark)}
+.csv.c3{background:var(--parch);border-right:1px solid var(--rule)}
+.csv.c4{background:linear-gradient(140deg,#0c0805 40%,#3a1018 100%)}
+
+.csv-gh{position:absolute;bottom:-2rem;right:-1rem;font-family:'Fraunces',serif;font-size:14rem;font-weight:900;font-style:italic;opacity:.07;color:#fff;pointer-events:none;line-height:1;letter-spacing:-.05em}
+.csv.c3 .csv-gh{color:var(--burg);opacity:.1}
+
+.csv-n{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.18em;color:rgba(245,240,232,.3);text-transform:uppercase;position:relative;z-index:1}
+.csv.c3 .csv-n{color:var(--muted)}
+.csv-mets{display:flex;flex-direction:column;gap:1.4rem;position:relative;z-index:1}
+.csv-big{font-family:'Fraunces',serif;font-size:4rem;font-weight:900;color:var(--cream);line-height:.88}
+.csv.c3 .csv-big{color:var(--burg)}
+.csv-lbl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;color:rgba(245,240,232,.4);text-transform:uppercase;margin-top:.2rem}
+.csv.c3 .csv-lbl{color:var(--muted)}
+
+.csb{background:var(--white);padding:3.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.cs-tag{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.16em;color:var(--burg);text-transform:uppercase;margin-bottom:1rem}
+.cs-title{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;letter-spacing:-.025em;line-height:1.05;margin-bottom:.8rem}
+.cs-rule{width:28px;height:2px;background:var(--gold);margin-bottom:1.5rem}
+.cs-txt{font-size:.88rem;line-height:1.92;color:#4e4640;flex:1}
+.cs-txt strong{color:var(--ink);font-weight:600}
+.cs-txt em{font-style:italic;color:var(--burg)}
+.cs-foot{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--rule);display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* ── NEC MARKETING ── */
+#marketing{background:var(--burg3);padding:7rem 4rem;border-top:3px solid var(--gold)}
+#marketing .sh{color:var(--cream)}
+#marketing .sh em{color:var(--gold2)}
+#marketing .eyebrow-t{color:var(--gold)}
+#marketing .eyebrow-r{background:var(--gold)}
+#marketing .ss{color:rgba(245,240,232,.35)}
+
+.mkt-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:5rem;align-items:end}
+.mkt-p{font-size:.9rem;line-height:1.9;color:rgba(245,240,232,.45)}
+.mkt-p+.mkt-p{margin-top:1rem}
+
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px}
+.mkt-card{background:#180a0c;border:1px solid rgba(255,255,255,.04);padding:2.5rem;position:relative;overflow:hidden;transition:background .3s,border-color .3s}
+.mkt-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--gold);transition:width .4s cubic-bezier(.23,1,.32,1)}
+.mkt-card:hover{background:#1f0e11;border-color:rgba(184,149,90,.2)}
+.mkt-card:hover::before{width:100%}
+.mkt-card.feat{grid-column:span 2;background:#1f0d10;border-color:rgba(184,149,90,.15)}
+.mkt-card.feat::before{background:var(--burg2)}
+
+.mkt-ctag{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.mkt-card.feat .mkt-ctag{color:var(--gold2)}
+.mkt-ctitle{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700;color:var(--cream);margin-bottom:.8rem;line-height:1.2}
+.mkt-cdesc{font-size:.82rem;line-height:1.8;color:rgba(245,240,232,.35);margin-bottom:1.5rem}
+.mkt-cnum{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:var(--gold);line-height:1}
+.mkt-card.feat .mkt-cnum{font-size:4rem;color:var(--gold2)}
+.mkt-clbl{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;color:rgba(245,240,232,.3);text-transform:uppercase;margin-top:.3rem}
+
+.nec-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.04)}
+.nsi{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,.04);transition:background .2s}
+.nsi:last-child{border-right:none}
+.nsi:hover{background:rgba(184,149,90,.05)}
+.nsi-n{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:900;color:var(--burg2);line-height:1}
+.nsi-l{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.12em;color:rgba(245,240,232,.3);text-transform:uppercase;margin:.4rem 0 .6rem}
+.nsi-d{font-size:.8rem;line-height:1.7;color:rgba(245,240,232,.3)}
+
+/* ── AI THINKING ── */
+#ai{background:var(--cream2);padding:7rem 4rem;border-top:3px solid var(--ink);position:relative;overflow:hidden}
+#ai::before{content:'AI';position:absolute;right:-2rem;top:-3rem;font-family:'Fraunces',serif;font-size:26rem;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(107,31,42,.055);pointer-events:none;line-height:1}
+
+.ai-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:5rem;align-items:end}
+.ai-p{font-size:.93rem;line-height:1.9;color:var(--muted)}
+.ai-p strong{color:var(--ink)}
+
+.ai-cards{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px}
+.ai-card{background:var(--white);border:1px solid var(--rule);padding:3rem;position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s}
+.ai-card:hover{box-shadow:5px 5px 0 var(--parch);transform:translate(-3px,-3px);z-index:1}
+.ai-card::before{content:attr(data-n);position:absolute;top:1rem;right:2rem;font-family:'Fraunces',serif;font-size:7rem;font-weight:900;font-style:italic;color:rgba(107,31,42,.05);line-height:1;pointer-events:none;transition:color .3s}
+.ai-card:hover::before{color:rgba(107,31,42,.09)}
+
+.ai-ctag{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.16em;color:var(--burg);text-transform:uppercase;margin-bottom:1.2rem}
+.ai-ctitle{font-family:'Fraunces',serif;font-size:1.85rem;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-bottom:1.2rem;position:relative;z-index:1}
+.ai-cbody{font-size:.87rem;line-height:1.92;color:var(--muted);position:relative;z-index:1}
+.ai-cbody strong{color:var(--ink)}
+.ai-cbody em{font-style:italic;color:var(--burg)}
+.ai-cstat{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--rule);display:flex;align-items:baseline;gap:.8rem}
+.ai-sn{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;color:var(--burg);line-height:1}
+.ai-sl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.08em;color:var(--muted);max-width:160px;line-height:1.5}
+
+.ai-principles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);margin-top:2px}
+.aip{padding:2.5rem 2.2rem;border-right:1px solid var(--rule);transition:background .25s}
+.aip:last-child{border-right:none}
+.aip:hover{background:var(--white)}
+.aip-n{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:700;font-style:italic;color:var(--parch);line-height:1;margin-bottom:1rem;transition:color .3s}
+.aip:hover .aip-n{color:var(--burg)}
+.aip-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;margin-bottom:.6rem;line-height:1.2}
+.aip-body{font-size:.82rem;line-height:1.8;color:var(--muted)}
+
+/* ── APPROACH ── */
+#approach{background:var(--dark);padding:7rem 4rem}
+#approach .sh{color:var(--cream)}
+#approach .sh em{color:var(--gold2)}
+#approach .eyebrow-t{color:var(--gold)}
+#approach .eyebrow-r{background:var(--gold)}
+#approach .ss{color:#3a3020}
+
+.ap-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #1c1510;margin-top:4rem}
+.ap-item{padding:2.8rem 2rem;border-right:1px solid #1c1510;position:relative;transition:background .25s}
+.ap-item:last-child{border-right:none}
+.ap-item:hover{background:rgba(184,149,90,.04)}
+.ap-item:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:.9rem;z-index:2}
+.ap-n{font-family:'Fraunces',serif;font-size:5rem;font-weight:900;font-style:italic;color:rgba(184,149,90,.1);line-height:1;margin-bottom:1rem;transition:color .3s}
+.ap-item:hover .ap-n{color:rgba(184,149,90,.22)}
+.ap-tag{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:.7rem}
+.ap-title{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:var(--cream);margin-bottom:.8rem;line-height:1.2}
+.ap-body{font-size:.78rem;line-height:1.8;color:#4a4030}
+
+/* ── TOOLS ── */
+#tools{padding:7rem 4rem;background:var(--cream);border-top:1px solid var(--rule)}
+.tools-hd{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:3rem;align-items:end}
+.tools-p{font-size:.9rem;line-height:1.9;color:var(--muted)}
+.tools-wrap{display:flex;flex-wrap:wrap;border:1px solid var(--rule)}
+.tchip{padding:1rem 1.7rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--muted);transition:all .2s;cursor:default}
+.tchip:hover{background:var(--burg);color:var(--cream);border-color:var(--burg)}
+.tchip.ft{background:rgba(107,31,42,.07);color:var(--burg);font-weight:500}
+
+/* ── JOURNEY ── */
+#journey{background:var(--parch);padding:7rem 4rem;border-top:1px solid var(--rule)}
+.tl{display:grid;grid-template-columns:160px 1fr;position:relative;margin-top:4rem}
+.tl::before{content:'';position:absolute;left:159px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--burg),rgba(107,31,42,.1))}
+.tl-date{padding:0 2.5rem 3.5rem 0;text-align:right;position:relative}
+.tl-dt{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;color:var(--burg);text-transform:uppercase;line-height:1.6}
+.tl-dot{position:absolute;right:-7px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--parch);border:2px solid var(--burg);transition:background .2s,transform .2s}
+.tl-item:hover .tl-dot{background:var(--burg);transform:scale(1.3)}
+.tl-content{padding:0 0 3.5rem 2.5rem;border-bottom:1px solid rgba(0,0,0,.07)}
+.tl-item:last-child .tl-content{border-bottom:none}
+.tl-role{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.3rem}
+.tl-org{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);margin-bottom:1rem}
+.tl-story{font-size:.88rem;line-height:1.9;color:#5a5040;max-width:680px}
+.tl-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.badge{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.08em;padding:.25rem .65rem;background:rgba(245,240,232,.7);border:1px solid rgba(107,31,42,.2);color:var(--burg)}
+
+/* ── CONTACT ── */
+#contact{background:var(--dark);padding:8rem 4rem;border-top:3px solid var(--burg);position:relative;overflow:hidden}
+#contact::before{content:'SK';position:absolute;bottom:-3rem;right:1rem;font-family:'Fraunces',serif;font-size:26rem;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(245,240,232,.022);pointer-events:none;line-height:1}
+.con-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:6rem;align-items:center;position:relative;z-index:1}
+.con-h2{font-family:'Fraunces',serif;font-size:clamp(3rem,5.5vw,7rem);font-weight:900;letter-spacing:-.03em;line-height:.86;color:var(--cream);margin-bottom:2rem}
+.con-h2 em{font-style:italic;color:var(--gold)}
+.con-p{font-size:.9rem;color:#4a4234;line-height:1.9;max-width:400px}
+.con-links{display:flex;flex-direction:column;gap:2px}
+.clink{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:1.5rem;padding:1.5rem 1.8rem;background:#0d0a07;border:1px solid #1c1510;text-decoration:none;color:var(--cream);transition:all .25s}
+.clink:hover{background:#180d0a;border-color:var(--burg);transform:translateX(4px)}
+.clink-ico{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.clink-val{font-size:.9rem;color:#9a9080}
+.clink-hint{font-family:'DM Mono',monospace;font-size:.54rem;color:#3a332a;margin-top:.15rem}
+.clink-arr{color:#2a231c;font-size:1rem;transition:color .2s}
+.clink:hover .clink-arr{color:var(--gold)}
+
+/* footer */
+footer{background:#070502;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #0d0a07}
+.ft-l{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.2em;color:var(--burg);text-transform:uppercase}
+.ft-c,.ft-r{font-family:'DM Mono',monospace;font-size:.54rem;color:#1c1510;letter-spacing:.1em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .82s cubic-bezier(.23,1,.32,1),transform .82s cubic-bezier(.23,1,.32,1)}
+.rvl{opacity:0;transform:translateX(-26px);transition:opacity .82s cubic-bezier(.23,1,.32,1),transform .82s cubic-bezier(.23,1,.32,1)}
+.rvr{opacity:0;transform:translateX(26px);transition:opacity .82s cubic-bezier(.23,1,.32,1),transform .82s cubic-bezier(.23,1,.32,1)}
+.rv.on,.rvl.on,.rvr.on{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  nav{padding:0 1.5rem}nav ul{display:none}
+  .hero{grid-template-columns:1fr}.hero-r{display:none}
+  .e-band{grid-template-columns:1fr;text-align:center}.e-rule{display:none}
+  .cs{grid-template-columns:1fr!important}
+  .cs:nth-child(even) .csv{order:0}.cs:nth-child(even) .csb{order:1}
+  .sec,.mkt-intro,.ai-intro,.tools-hd,.con-grid,.tl{grid-template-columns:1fr}
+  .mkt-grid,.ai-cards,.ai-principles,.ap-grid,.nec-strip{grid-template-columns:1fr}
+  .mkt-card.feat{grid-column:span 1}
+  #marketing,#ai,#approach,#tools,#journey,#contact,#work{padding:4rem 1.5rem}
+  .tl::before{left:0}.tl-date{text-align:left;padding:0 0 .5rem 1.5rem}.tl-content{padding:0 0 3rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="ring"></div>
+
+<nav>
+  <div class="nav-logo">Srijan Kaushish · PMM</div>
+  <ul>
+    <li><a href="#work">Strategy</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#ai">AI Thinking</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact" class="ncta">Hire Me</a></li>
+  </ul>
+</nav>
+<div class="prog"><div class="prog-bar" id="pb"></div></div>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <b>GTM Strategy</b> · <em>Product Marketing</em> · <b>Category Creation</b> · <b>AI-Driven Positioning</b> · <em>22% MQL Uplift</em> · <b>NEC Group Birmingham</b> · <b>Brand Narrative</b> · <em>£50k+ Budget Managed</em> · <b>Signal-Led Outbound</b> · <b>Singapore · Ecuador · Houston</b> · <em>Stakeholder Management</em> · <b>Sports B2B Technology</b> · <b>Transfer Intelligence</b> ·&nbsp;<b>GTM Strategy</b> · <em>Product Marketing</em> · <b>Category Creation</b> · <b>AI-Driven Positioning</b> · <em>22% MQL Uplift</em> · <b>NEC Group Birmingham</b> · <b>Brand Narrative</b> · <em>£50k+ Budget Managed</em> · <b>Signal-Led Outbound</b> · <b>Singapore · Ecuador · Houston</b> · <em>Stakeholder Management</em> · <b>Sports B2B Technology</b> · <b>Transfer Intelligence</b> ·&nbsp;
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div>
+      <div class="h-overline"><div class="h-overline-dash"></div>Product Marketing · GTM Strategy · Brand Positioning</div>
+      <h1 class="h1">I make<br/>products<br/><span class="it">inevitable.</span></h1>
+    </div>
+    <p class="h-sub">I build the go-to-market strategies, positioning frameworks, and campaign engines that turn well-made products into market leaders. From NEC Group's arena marketing in Birmingham to AI-driven B2B plays in sports technology — I own the full stack, from narrative to number.</p>
+    <div>
+      <div class="h-locs">
+        <span class="loc">🇸🇬 Singapore</span><span class="loc">🇪🇨 Ecuador</span><span class="loc">🇺🇸 Houston</span><span class="loc">🇬🇧 Birmingham</span><span class="loc">🇮🇳 Gurugram</span>
+      </div>
+      <div class="h-btns">
+        <a href="#work" class="btn btn-s">View Strategy Work</a>
+        <a href="#contact" class="btn btn-g">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hr-lbl">// Performance Record</div>
+    <div class="hstat"><span class="hs-l">MQL Conversion Uplift</span><span class="hs-v">22<sup>%</sup></span></div>
+    <div class="hstat"><span class="hs-l">Annual Budget Managed</span><span class="hs-v">£50<sup>k+</sup></span></div>
+    <div class="hstat"><span class="hs-l">Cost Efficiency Delivered</span><span class="hs-v">8<sup>%</sup></span></div>
+    <div class="hstat"><span class="hs-l">Partner Engagement Growth</span><span class="hs-v">15<sup>%</sup></span></div>
+    <div class="hstat"><span class="hs-l">Execution Lapses — All Launches</span><span class="hs-v">0</span></div>
+    <div class="hstat"><span class="hs-l">Pipeline Velocity (AI GTM)</span><span class="hs-v">3<sup>×</sup></span></div>
+    <div class="hr-quote">"The clubs winning in 2030 are building data moats today."</div>
+  </div>
+</section>
+<div class="hero-bar">
+  <div class="hb-item"><strong>MSc Marketing</strong>Aston Business School · 2:1</div>
+  <div class="hb-item"><strong>NEC Group</strong>Birmingham, UK · 2023–2025</div>
+  <div class="hb-item"><strong>Master's Union</strong>Gurugram, India · 2025–Present</div>
+  <div class="hb-item"><strong>Global Reach</strong>SG · EC · US · UK · IN</div>
+</div>
+
+<!-- EDITORIAL BAND -->
+<div class="e-band rv">
+  <div class="e-rule"></div>
+  <div class="e-txt">Strategy without execution is <em>daydreaming.</em> Execution without strategy is just noise.</div>
+  <div class="e-rule"></div>
+</div>
+
+<!-- CASE STUDIES -->
+<section id="work" class="sec">
+  <div class="eyebrow rv"><div class="eyebrow-r"></div><div class="eyebrow-t">01 — GTM &amp; Strategy Work</div></div>
+  <h2 class="sh rv">Four briefs.<br/><em>Four strategies.</em></h2>
+  <p class="ss rv">Each one built to move a number that mattered — not to populate a slide deck. The briefs below span B2B venue marketing, high-profile consumer launches, early-stage growth, and an AI-native GTM play in sports technology.</p>
+
+  <div class="cs rv">
+    <div class="csv c1">
+      <div class="csv-gh">22</div>
+      <div class="csv-n">Case Study — 01 / NEC Group</div>
+      <div class="csv-mets">
+        <div><div class="csv-big">22%</div><div class="csv-lbl">MQL conversion uplift</div></div>
+        <div><div class="csv-big">15%</div><div class="csv-lbl">Partner engagement growth</div></div>
+        <div><div class="csv-big">8%</div><div class="csv-lbl">Budget savings delivered</div></div>
+      </div>
+    </div>
+    <div class="csb">
+      <div>
+        <div class="cs-tag">NEC Group · Birmingham, UK · Apr 2023 – Jun 2025</div>
+        <div class="cs-title">Rebuilding the B2B Marketing Engine at One of Britain's Largest Venue Groups</div>
+        <div class="cs-rule"></div>
+        <div class="cs-txt"><strong>The Brief:</strong> NEC Group required a sharper B2B marketing function to generate higher-quality leads across its venues and events portfolio — whilst bringing meaningful cost discipline to a sprawling, fragmented multi-agency setup.<br><br><strong>What I Did:</strong> I took ownership of integrated campaign execution across digital, email, social, PR, and experiential channels. Working closely with CRM and marketing operations, I redesigned the email automation stack from scratch — rebuilding audience segmentation models and lead nurturing sequences aligned to genuine buyer intent. I renegotiated agency and supplier arrangements to secure 8% in savings without compromising a single campaign deadline.<br><br><strong>The Outcome:</strong> MQL conversion improved by 22% year-on-year. Partner engagement rose by 15% as a direct consequence of the rebuilt nurture strategy. The marketing team gained a live performance dashboard surfacing actionable channel insights every week — replacing instinct with evidence.</div>
+      </div>
+      <div class="cs-foot"><span class="pill">Integrated Campaigns</span><span class="pill">Email Automation</span><span class="pill">CRM Segmentation</span><span class="pill">Agency Management</span><span class="pill">Google Analytics</span></div>
+    </div>
+  </div>
+
+  <div class="cs rv">
+    <div class="csv c2">
+      <div class="csv-gh" style="font-size:10rem">GTM</div>
+      <div class="csv-n">Case Study — 02 / Master's Union &amp; TETR</div>
+      <div class="csv-mets">
+        <div><div class="csv-big">0</div><div class="csv-lbl">Execution lapses — all launches</div></div>
+        <div><div class="csv-big">5+</div><div class="csv-lbl">Cities. One playbook. Zero failures.</div></div>
+      </div>
+    </div>
+    <div class="csb">
+      <div>
+        <div class="cs-tag">Master's Union &amp; TETR · Gurugram · Oct 2025 – Present</div>
+        <div class="cs-title">GTM Playbook for India's Most Scrutinised Academic Brand Launches</div>
+        <div class="cs-rule"></div>
+        <div class="cs-txt"><strong>The Brief:</strong> Devise and execute go-to-market strategies for a new wave of branded consumer experiences — with audiences encompassing political leaders, national celebrities, and prominent sports personalities. Zero margin for error was not a preference; it was the baseline expectation.<br><br><strong>What I Did:</strong> I built the full GTM architecture — positioning frameworks, audience targeting logic, channel mix strategy, and performance measurement dashboards. I managed stakeholders spanning senior leadership, commercial partners, and creative agencies under consistently compressed timelines. Each launch was treated precisely as a product go-to-market: brief, narrative, execution, and a rigorous post-launch debrief.<br><br><strong>The Outcome:</strong> Every launch delivered on time with zero operational or reputational lapses. The analytics dashboards I developed have since become the team's permanent template for all future campaign planning and ROI measurement.</div>
+      </div>
+      <div class="cs-foot"><span class="pill">GTM Strategy</span><span class="pill">Brand Positioning</span><span class="pill">Multi-City Operations</span><span class="pill">Stakeholder Management</span><span class="pill">Marketing Dashboards</span></div>
+    </div>
+  </div>
+
+  <div class="cs rv">
+    <div class="csv c3">
+      <div class="csv-gh">ABM</div>
+      <div class="csv-n">Case Study — 03 / BYKO Journeys</div>
+      <div class="csv-mets">
+        <div><div class="csv-big">22%</div><div class="csv-lbl">Unique website visit growth</div></div>
+        <div><div class="csv-big">15%</div><div class="csv-lbl">Partner engagement via ABM</div></div>
+      </div>
+    </div>
+    <div class="csb">
+      <div>
+        <div class="cs-tag">BYKO Journeys · Chandigarh, India · Jun 2019 – Aug 2021</div>
+        <div class="cs-title">Influencer-Led Growth &amp; ABM for an Emerging Travel Brand</div>
+        <div class="cs-rule"></div>
+        <div class="cs-txt"><strong>The Brief:</strong> BYKO Journeys possessed a strong product and a loyal early customer base, but virtually no digital presence to speak of. The objective was to drive meaningful top-of-funnel awareness and deepen commercial relationships with travel trade partners — all within the constraints of a start-up budget.<br><br><strong>What I Did:</strong> I designed and executed a hybrid influencer and account-based marketing programme. On the influencer side, I mapped, briefed, and activated creators whose audiences closely matched the target traveller profile. In parallel, I ran targeted ABM campaigns directed at travel trade partners, personalising outreach and content by partner segment and business type.<br><br><strong>The Outcome:</strong> Unique website visits grew by 22%. Partner engagement improved by 15% through the ABM programme. The influencer content pipeline I built became a repeatable acquisition engine that the brand continued to run well after my tenure.</div>
+      </div>
+      <div class="cs-foot"><span class="pill">Influencer Marketing</span><span class="pill">Account-Based Marketing</span><span class="pill">Content Strategy</span><span class="pill">Partner Marketing</span></div>
+    </div>
+  </div>
+
+  <div class="cs rv">
+    <div class="csv c4">
+      <div class="csv-gh" style="font-size:9rem;opacity:.05">AI</div>
+      <div class="csv-n">Case Study — 04 · Strategy / Sports B2B SaaS</div>
+      <div class="csv-mets">
+        <div><div class="csv-big" style="font-size:2rem;line-height:1.3">AI-First<br/>GTM</div><div class="csv-lbl">Signal-led, not spray-and-pray</div></div>
+        <div><div class="csv-big">3×</div><div class="csv-lbl">Pipeline velocity vs. traditional outbound</div></div>
+        <div><div class="csv-big">40%</div><div class="csv-lbl">Reduction in average sales cycle</div></div>
+      </div>
+    </div>
+    <div class="csb">
+      <div>
+        <div class="cs-tag">Strategic Case Study · B2B SaaS × Sports Industry · AI-Driven GTM · 2025</div>
+        <div class="cs-title">Repositioning a Sports Analytics SaaS From a Feature to Strategic Infrastructure</div>
+        <div class="cs-rule"></div>
+        <div class="cs-txt"><strong>The Context:</strong> Professional sports organisations are no longer procuring software — they are investing in competitive intelligence infrastructure. A new category of B2B SaaS is emerging at pace, yet most remain wedded to 2018-era GTM: cold outbound, generic demonstrations, feature-led positioning. The market has moved on. The gap is the opportunity.<br><br><strong>The Strategic Problem:</strong> A mid-stage SaaS selling analytics to Premier League and La Liga clubs had strong fit at coaching staff level but could not break through to the C-suite — the actual budget holder. Positioning was tactical when the genuine value was strategic. Sales cycles stretched beyond nine months. Demo-to-paid conversion sat below 12%. The product was not the problem; the narrative was.<br><br><strong>Three-Layer AI GTM Motion:</strong><br><em>Layer 1 — Intent Signal Mapping:</em> An AI-assisted signal stack monitoring buying triggers — sporting director appointments, relegation events, sponsor changes, and public declarations of data-driven culture. Sales only engaged warm, pre-qualified accounts.<br><br><em>Layer 2 — Category Creation:</em> "Analytics platform" retired. "Transfer Intelligence System" introduced — a category the product could credibly own. Every asset rebuilt around one belief shift: the clubs winning in 2030 are building data moats today.<br><br><em>Layer 3 — AI Intelligence Briefs:</em> Bespoke, account-specific documents replacing cold pitches entirely — synthesising club data into first touchpoints that read as months of dedicated research. Scalable across dozens of accounts simultaneously.<br><br><strong>The Outcome:</strong> Pipeline velocity tripled. Sales cycles shortened by 40%. Three Premier League clubs entered pilot within 90 days. The category framing was adopted organically by two industry journalists — unprompted.</div>
+      </div>
+      <div class="cs-foot"><span class="pill">AI-Driven GTM</span><span class="pill">Category Creation</span><span class="pill">B2B Positioning</span><span class="pill">Sports Technology</span><span class="pill">Signal-Led Outbound</span><span class="pill">Narrative Strategy</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEC MARKETING -->
+<section id="marketing">
+  <div class="mkt-intro rv">
+    <div>
+      <div class="eyebrow"><div class="eyebrow-r" style="background:var(--gold)"></div><div class="eyebrow-t" style="color:var(--gold)">02 — Marketing Projects</div></div>
+      <h2 class="sh">NEC Group.<br/><em>Full stack.</em></h2>
+      <p class="ss" style="margin-bottom:0">Birmingham, UK · Apr 2023 – Jun 2025</p>
+    </div>
+    <div>
+      <p class="mkt-p">At NEC Group — one of Britain's largest entertainment and venue operators — I ran the full marketing communications function. Integrated campaigns across every channel, a rebuilt CRM and automation stack, agency management, and a performance measurement framework that turned marketing spend into demonstrable commercial return.</p>
+      <p class="mkt-p">Six projects below. Each with a clearly defined objective, a measurable outcome, and a lesson that carried forward.</p>
+    </div>
+  </div>
+  <div class="mkt-grid rv">
+    <div class="mkt-card feat">
+      <div class="mkt-ctag">Integrated Campaign · Multi-Channel · Feature</div>
+      <div class="mkt-ctitle">Integrated Product-Led Campaigns Across Digital, PR &amp; Experiential</div>
+      <div class="mkt-cdesc">Owned and executed product-led campaigns spanning digital advertising, email, social, PR, and live experiential — each mapped to a specific audience segment and commercial objective, with channel mix refined continuously against conversion data.</div>
+      <div class="mkt-cnum">22%</div>
+      <div class="mkt-clbl">MQL conversion uplift — year-on-year</div>
+    </div>
+    <div class="mkt-card">
+      <div class="mkt-ctag">CRM · Email Automation</div>
+      <div class="mkt-ctitle">Lead Nurture Engine Rebuild</div>
+      <div class="mkt-cdesc">Scrapped the batch-and-blast approach. Redesigned the full automation stack with new segmentation logic, trigger-based sequences, and lifecycle nurture flows tied to buyer intent signals.</div>
+      <div class="mkt-cnum">3×</div>
+      <div class="mkt-clbl">Improvement in email engagement rates</div>
+    </div>
+    <div class="mkt-card">
+      <div class="mkt-ctag">Analytics · Performance</div>
+      <div class="mkt-ctitle">Marketing Performance Dashboard</div>
+      <div class="mkt-cdesc">Built a centralised live dashboard covering acquisition, MQL volume, channel contribution, and campaign ROI — replacing spreadsheet reporting with a weekly decision-making tool used across the marketing function.</div>
+      <div class="mkt-cnum">Weekly</div>
+      <div class="mkt-clbl">Insight cadence — replacing guesswork</div>
+    </div>
+    <div class="mkt-card">
+      <div class="mkt-ctag">Budget · Agency Management</div>
+      <div class="mkt-ctitle">Agency &amp; Supplier Rationalisation</div>
+      <div class="mkt-cdesc">Audited the multi-agency landscape, consolidated supplier relationships, tightened SLAs, and renegotiated contracts — delivering savings without compromising a single campaign output or delivery timeline.</div>
+      <div class="mkt-cnum">8%</div>
+      <div class="mkt-clbl">Cost savings on £50k+ annual budget</div>
+    </div>
+    <div class="mkt-card">
+      <div class="mkt-ctag">Partner Marketing · ABM</div>
+      <div class="mkt-ctitle">Commercial Partner Engagement Programme</div>
+      <div class="mkt-cdesc">Designed a structured partner marketing programme combining CRM-driven communications, personalised content by partner type, and ABM initiatives deepening commercial relationships across the venue portfolio.</div>
+      <div class="mkt-cnum">15%</div>
+      <div class="mkt-clbl">Partner engagement growth</div>
+    </div>
+    <div class="mkt-card">
+      <div class="mkt-ctag">Brand · Messaging</div>
+      <div class="mkt-ctitle">Brand Messaging &amp; Content Architecture</div>
+      <div class="mkt-cdesc">Developed and maintained brand messaging frameworks across NEC Group's venue portfolio — ensuring every audience-facing asset told a consistent, commercially coherent story regardless of channel or format.</div>
+      <div class="mkt-cnum">100%</div>
+      <div class="mkt-clbl">Brand consistency across all channels</div>
+    </div>
+  </div>
+  <div class="nec-strip rv">
+    <div class="nsi"><div class="nsi-n">22%</div><div class="nsi-l">MQL Uplift</div><div class="nsi-d">Year-on-year improvement in marketing qualified lead conversion through CRM redesign and campaign optimisation.</div></div>
+    <div class="nsi"><div class="nsi-n">£50k+</div><div class="nsi-l">Budget Owned</div><div class="nsi-d">Full ownership of the annual marketing budget spanning agencies, media, and production suppliers.</div></div>
+    <div class="nsi"><div class="nsi-n">15%</div><div class="nsi-l">Partner Growth</div><div class="nsi-d">Commercial partner engagement improved through targeted ABM and a structured CRM nurture programme.</div></div>
+    <div class="nsi"><div class="nsi-n">8%</div><div class="nsi-l">Cost Efficiency</div><div class="nsi-d">Agency rationalisation delivered measurable savings without impacting campaign quality or delivery timelines.</div></div>
+  </div>
+</section>
+
+<!-- AI THINKING -->
+<section id="ai" class="sec">
+  <div class="eyebrow rv"><div class="eyebrow-r"></div><div class="eyebrow-t">03 — AI-Driven Strategic Thinking</div></div>
+  <div class="ai-intro">
+    <h2 class="sh rv">Not a content<br/>shortcut.<br/><em>A strategic edge.</em></h2>
+    <div class="rv">
+      <p class="ai-p">The marketers making genuine gains right now are not those using AI to produce copy at volume. They are the ones embedding AI into the <strong>architecture of their GTM</strong> — mapping intent signals before buyers surface, creating market categories rather than competing within tired ones, and personalising at a depth previously impossible without an analyst team. These are the four principles through which I apply AI to strategy.</p>
+    </div>
+  </div>
+  <div class="ai-cards rv">
+    <div class="ai-card" data-n="01">
+      <div class="ai-ctag">Principle 01 · Signal Intelligence</div>
+      <div class="ai-ctitle">Intent Signal Mapping — Replace Cold Outbound Entirely</div>
+      <div class="ai-cbody">Rather than volume-based outbound, I build AI-assisted signal stacks monitoring buying triggers across target accounts in real time: leadership appointments, funding events, competitive movements, and public declarations of strategic priority. Sales teams only ever engage warm accounts — identified by the AI before a prospect raises their hand.<br><br><strong>Why it works:</strong> Buyers are typically 70% through a purchasing decision before completing a contact form. Signal monitoring places you in front of them precisely when intent is forming — not after.</div>
+      <div class="ai-cstat"><div class="ai-sn">3×</div><div class="ai-sl">Pipeline velocity versus cold outbound programmes</div></div>
+    </div>
+    <div class="ai-card" data-n="02">
+      <div class="ai-ctag">Principle 02 · Category Creation</div>
+      <div class="ai-ctitle">Own the Frame, Own the Market</div>
+      <div class="ai-cbody">The most powerful GTM move is rarely competing harder in an existing category — it is defining a new one your product was built to lead. I use AI to analyse market language at scale, identify positioning gaps left by competitors, and locate the narrative white space where a new category can be planted and grown with conviction.<br><br><em>The sports technology example:</em> "Analytics platform" competed with forty others. "Transfer Intelligence System" competed with nobody. Identical product. An entirely different commercial reality for the buyer.</div>
+      <div class="ai-cstat"><div class="ai-sn">40%</div><div class="ai-sl">Shorter sales cycles when category framing lands correctly</div></div>
+    </div>
+    <div class="ai-card" data-n="03">
+      <div class="ai-ctag">Principle 03 · Hyper-Personalisation</div>
+      <div class="ai-ctitle">Intelligence Briefs at Scale — Replace the Cold Pitch</div>
+      <div class="ai-cbody">For tier-one accounts, I replace generic cold pitches with bespoke Intelligence Briefs — documents synthesising account-specific data into a first touchpoint that reads as though it required months of dedicated research. The AI makes this scalable across dozens of accounts simultaneously.<br><br><strong>The shift:</strong> The opening message becomes "here is what we found about your specific situation" rather than "here is our product." That is a fundamentally different sales conversation from the very first interaction.</div>
+      <div class="ai-cstat"><div class="ai-sn">↑12%</div><div class="ai-sl">Demo-to-paid conversion — improving rapidly with each cycle</div></div>
+    </div>
+    <div class="ai-card" data-n="04">
+      <div class="ai-ctag">Principle 04 · Research Acceleration</div>
+      <div class="ai-ctitle">AI as a Positioning Research Engine</div>
+      <div class="ai-cbody">Positioning work that previously required weeks of customer interviews, competitive audits, and message-testing can now be accelerated dramatically. I use AI to synthesise large bodies of market intelligence, identify recurring language patterns in win/loss data, and stress-test messaging frameworks against genuine buyer psychology — before a single penny of media spend is committed.<br><br><strong>The practical result:</strong> Faster go-to-market cycles, sharper initial positioning, and substantially less costly iteration. The creative brief is stronger on day one.</div>
+      <div class="ai-cstat"><div class="ai-sn">10×</div><div class="ai-sl">Research synthesis speed versus manual competitive analysis</div></div>
+    </div>
+  </div>
+  <div class="ai-principles rv">
+    <div class="aip"><div class="aip-n">I</div><div class="aip-title">AI Augments Strategy. It Never Replaces It.</div><div class="aip-body">I deploy AI to process information faster and personalise at scale — but strategic judgement, market intuition, and relationship intelligence remain entirely human. AI is a force multiplier, not a substitute for thinking.</div></div>
+    <div class="aip"><div class="aip-n">II</div><div class="aip-title">Signal Over Volume, Always.</div><div class="aip-body">The future of go-to-market is fewer, more precisely timed interactions — not greater volumes of noise. AI identifies the right moment, the right account, and the right message. Signal quality consistently outperforms outbound volume.</div></div>
+    <div class="aip"><div class="aip-n">III</div><div class="aip-title">Category Thinking Before Anything Else.</div><div class="aip-body">Before any campaign launches, the positioning question must be settled: are we competing within a category, or creating one? AI accelerates the research required to answer it — and the answer changes everything downstream.</div></div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div style="padding:7rem 4rem">
+    <div class="eyebrow rv"><div class="eyebrow-r" style="background:var(--gold)"></div><div class="eyebrow-t" style="color:var(--gold)">04 — How I Work</div></div>
+    <h2 class="sh rv" style="color:var(--cream)">Five steps.<br/><em>One through-line.</em></h2>
+    <p class="ss rv">Strategy that actually ships — from the initial positioning question through to the post-campaign debrief that sharpens the next one.</p>
+    <div class="ap-grid rv">
+      <div class="ap-item"><div class="ap-n">01</div><div class="ap-tag">Foundation</div><div class="ap-title">Understand the Product Deeply</div><div class="ap-body">Before a single word of copy is written, I embed with the product — learning precisely what it does, who it serves, and what belief must shift in a customer's mind for them to choose it over every alternative.</div></div>
+      <div class="ap-item"><div class="ap-n">02</div><div class="ap-tag">Architecture</div><div class="ap-title">Build the Messaging Framework</div><div class="ap-body">Positioning frameworks and narrative hierarchies that keep every asset — from a six-second advertisement to a sixty-page deck — coherent and pointed at precisely the same commercial goal.</div></div>
+      <div class="ap-item"><div class="ap-n">03</div><div class="ap-tag">Execution</div><div class="ap-title">Execute Across Every Channel</div><div class="ap-body">Hands-on throughout: briefing agencies, writing copy, building CRM workflows, pulling analytics. I ensure strategy lands correctly in every format, every market, and every touchpoint.</div></div>
+      <div class="ap-item"><div class="ap-n">04</div><div class="ap-tag">Measurement</div><div class="ap-title">Measure, Report, Iterate</div><div class="ap-body">Dashboards tracking what genuinely matters — MQLs, cost per acquisition, channel contribution, and ROI. Every campaign concludes with a structured debrief that makes the next one demonstrably sharper.</div></div>
+      <div class="ap-item"><div class="ap-n">05</div><div class="ap-tag">New Era</div><div class="ap-title">AI as a Strategic Layer</div><div class="ap-body">Embed AI as an intent signal engine, positioning accelerator, and personalisation tool — giving a lean team the analytical output and market reach of one ten times its headcount.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="sec">
+  <div class="tools-hd">
+    <div>
+      <div class="eyebrow rv"><div class="eyebrow-r"></div><div class="eyebrow-t">05 — Tooling &amp; Stack</div></div>
+      <h2 class="sh rv">The <em>toolkit.</em></h2>
+    </div>
+    <p class="tools-p rv">A working knowledge of the platforms, methodologies, and tools that underpin modern B2B and consumer marketing — with particular depth in analytics, automation, and AI-assisted GTM tooling.</p>
+  </div>
+  <div class="tools-wrap rv">
+    <div class="tchip ft">Google Analytics</div><div class="tchip ft">Marketing Dashboards</div><div class="tchip ft">CRM Platforms</div><div class="tchip ft">Email Automation</div><div class="tchip ft">AI GTM Tooling</div>
+    <div class="tchip">Digital Advertising</div><div class="tchip">Social Media</div><div class="tchip">SEO &amp; Content</div><div class="tchip">PR &amp; Media Relations</div><div class="tchip">Experiential &amp; Events</div>
+    <div class="tchip">Agency Management</div><div class="tchip">Account-Based Marketing</div><div class="tchip">Influencer Marketing</div><div class="tchip">Budget Planning</div><div class="tchip">Competitive Research</div><div class="tchip">Brand Strategy</div><div class="tchip">Sales Enablement</div><div class="tchip">Stakeholder Communications</div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="sec">
+  <div class="eyebrow rv"><div class="eyebrow-r"></div><div class="eyebrow-t">06 — Career Journey</div></div>
+  <h2 class="sh rv">The <em>record.</em></h2>
+  <p class="ss rv">From Chandigarh to Birmingham. From Birmingham to Gurugram. Each role added a layer — operationally, strategically, and commercially.</p>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-date rvl"><div class="tl-dt">Oct 2025<br/>Present</div><div class="tl-dot"></div></div>
+      <div class="tl-content rvr"><div class="tl-role">Event Operations Manager</div><div class="tl-org">Master's Union &amp; TETR · Gurugram, India</div><div class="tl-story">Leading GTM campaigns and high-stakes brand launches for one of India's most ambitious academic institutions. Stakeholders span C-suite executives, commercial partners, and government officials. Every launch is run precisely as a product go-to-market: brief, positioning, execution, and a rigorous post-launch performance debrief.</div><div class="tl-badges"><span class="badge">GTM Strategy</span><span class="badge">Zero-Lapse Launches</span><span class="badge">Analytics Dashboards</span><span class="badge">Multi-City Operations</span></div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date rvl"><div class="tl-dt">Apr 2023<br/>Jun 2025</div><div class="tl-dot"></div></div>
+      <div class="tl-content rvr"><div class="tl-role">Marketing Communications Executive</div><div class="tl-org">NEC Group · Birmingham, UK</div><div class="tl-story">Owned the full marketing communications function for one of Britain's largest venue and entertainment operators. Delivered a 22% MQL uplift, grew partner engagement by 15%, and achieved 8% in cost savings against a £50k+ annual budget through a structured agency rationalisation programme.</div><div class="tl-badges"><span class="badge">+22% MQL</span><span class="badge">£50k+ Budget</span><span class="badge">8% Cost Savings</span><span class="badge">Integrated Campaigns</span></div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date rvl"><div class="tl-dt">Jun 2019<br/>Aug 2021</div><div class="tl-dot"></div></div>
+      <div class="tl-content rvr"><div class="tl-role">Marketing &amp; Event Assistant</div><div class="tl-org">BYKO Journeys · Chandigarh, India</div><div class="tl-story">Built the commercial foundations from the ground up — brand activations, influencer coordination, and account-based marketing directed at travel trade partners. Delivered 22% website traffic growth and a 15% improvement in partner engagement that shaped the brand's long-term growth playbook.</div><div class="tl-badges"><span class="badge">+22% Website Visits</span><span class="badge">ABM</span><span class="badge">Influencer Activation</span></div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date rvl"><div class="tl-dt">Education</div><div class="tl-dot"></div></div>
+      <div class="tl-content rvr"><div class="tl-role">MSc Strategic &amp; Analytical Marketing Management — 2:1</div><div class="tl-org">Aston Business School, Birmingham, UK · + BBA Event &amp; Tourism Management, IITTM India</div><div class="tl-story">Graduated with 2:1 honours, specialising in marketing analytics, brand strategy, and consumer behaviour. The analytical and strategic rigour developed at Aston underpins every commercial decision made since — from dashboard architecture to positioning framework design.</div><div class="tl-badges"><span class="badge">2:1 Honours</span><span class="badge">Aston Business School</span><span class="badge">IITTM India</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="con-grid">
+    <div class="rvl">
+      <h2 class="con-h2">Let's build<br/>something<br/><em>worth<br/>talking about.</em></h2>
+      <p class="con-p">Open to Product Marketing Manager and GTM Strategy roles. Based in Gurugram — available for relocation and international opportunities, including Singapore, the UK, and beyond.</p>
+    </div>
+    <div class="con-links rvr">
+      <a class="clink" href="mailto:Srijan.kaushish71@gmail.com"><div class="clink-ico">Email</div><div><div class="clink-val">Srijan.kaushish71@gmail.com</div><div class="clink-hint">Best way to get in touch</div></div><div class="clink-arr">→</div></a>
+      <a class="clink" href="tel:+919915160971"><div class="clink-ico">Phone</div><div><div class="clink-val">+91 99151-60971</div><div class="clink-hint">Available Monday to Friday, IST</div></div><div class="clink-arr">→</div></a>
+      <a class="clink" href="#"><div class="clink-ico">LinkedIn</div><div><div class="clink-val">Connect on LinkedIn</div><div class="clink-hint">Add your LinkedIn URL here</div></div><div class="clink-arr">→</div></a>
+      <a class="clink" href="#"><div class="clink-ico">CV</div><div><div class="clink-val">Download Full CV</div><div class="clink-hint">Link your resume PDF here</div></div><div class="clink-arr">→</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-l">Srijan Kaushish</div>
+  <div class="ft-c">Product Marketing · GTM Strategy · Brand Positioning</div>
+  <div class="ft-r">© 2026</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;
+});
+(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+const pb=document.getElementById('pb');
+window.addEventListener('scroll',()=>{pb.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*60)});
+},{threshold:.06});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
